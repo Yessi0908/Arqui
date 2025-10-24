@@ -1,0 +1,90 @@
+body {
+    background-color: #f0f8f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    border: none;
+}
+
+.card-title {
+    color: #2c5282;
+    font-weight: 600;
+}
+
+.icon {
+    font-size: 1.5rem;
+    margin-right: 8px;
+}
+
+.filtros {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.badge {
+    font-size: 0.9em;
+    padding: 8px 12px;
+}
+
+.table thead {
+    background-color: #e2ffe2;
+}
+
+.btn-success {
+    background-color: #38a169;
+    border: none;
+    padding: 8px 16px;
+}
+
+.btn-success:hover {
+    background-color: #2f855a;
+}
+
+/* Estilo para alertas */
+.alerta-normal {
+    color: #38a169;
+}
+
+.alerta-advertencia {
+    color: #d69e2e;
+}
+
+.alerta-critica {
+    color: #e53e3e;
+}
+
+/* Animaciones para alertas */
+@keyframes parpadeo {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.alerta-activa {
+    animation: parpadeo 1s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .card {
+        margin-bottom: 15px;
+    }
+    
+    .filtros {
+        padding: 15px;
+    }
+}

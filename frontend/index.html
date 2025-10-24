@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Invernadero Automatizado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">🌿 Panel de Control del Invernadero</h1>
+
+        <!-- Filtros -->
+        <div class="filtros mb-4">
+            <h5>🔍 Filtros</h5>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label>Fecha inicio:</label>
+                    <input type="date" class="form-control" id="fechaInicio">
+                </div>
+                <div class="col-md-3">
+                    <label>Fecha fin:</label>
+                    <input type="date" class="form-control" id="fechaFin">
+                </div>
+                <div class="col-md-3">
+                    <label>Tipo sensor:</label>
+                    <select class="form-control" id="tipoSensor">
+                        <option value="">Todos</option>
+                        <option value="humo">Humo</option>
+                        <option value="movimiento">Movimiento</option>
+                        <option value="humedad">Humedad</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label>Nivel alerta:</label>
+                    <select class="form-control" id="nivelAlerta">
+                        <option value="">Todos</option>
+                        <option value="normal">Normal</option>
+                        <option value="advertencia">Advertencia</option>
+                        <option value="critico">Crítico</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Tarjeta Ambiental -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><span class="icon">🌡️</span>Ambiente</h5>
+                        <p>Temperatura: <strong id="temperatura">--°C</strong></p>
+                        <p>Humedad: <strong id="humedad">--%</strong></p>
+                        <p>Estado bomba: <span id="estadoBomba" class="badge bg-success">Apagada</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Seguridad -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><span class="icon">🚨</span>Seguridad</h5>
+                        <p>Movimiento: <span id="movimiento">No detectado</span></p>
+                        <p>Humo: <span id="humo" class="text-success">Normal</span></p>
+                        <p>Alerta: <span id="alerta" class="badge bg-success">Normal</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Acceso -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><span class="icon">🪪</span>Control de Acceso</h5>
+                        <p>Último acceso: <span id="ultimoAcceso">--:--</span></p>
+                        <p>Usuario: <strong id="usuario">---</strong></p>
+                        <p>Estado: <span id="estadoAcceso" class="badge bg-secondary">Sin actividad</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">📈 Registros Ambientales</h5>
+                        <canvas id="graficoAmbiental"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Registros -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="card-title">📝 Registro de Eventos</h5>
+                    <button class="btn btn-success" onclick="exportarDatos()">
+                        📥 Exportar Datos
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Fecha/Hora</th>
+                                <th>Sensor</th>
+                                <th>Valor</th>
+                                <th>Descripción</th>
+                                <th>Nivel</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaEventos">
+                            <!-- Los eventos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
